@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encyclopédie Stratigraphique Intégrale | L'échelle stratigraphique complète</title>
+    <!-- Polices élégantes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Icônes Font Awesome 6 -->
+    <link rel="stylesheet" href="font-awesome/css/all.min.css">
+    <!-- Animate.css pour les animations supplémentaires -->
+    <link rel="stylesheet" href="animate.min.css">
+    <!-- AOS (Animate on Scroll) -->
+    <link href="aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a1a28;
+            color: #e0e9f0;
+            line-height: 1.9;
+            font-size: 1.1rem;
+            overflow-x: hidden;
+        }
+
+        /* Particules de fond */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: #0a1a28;
+        }
+
+        /* Barre de progression supérieure */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: #102f3a;
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: linear-gradient(90deg, #d4af37, #e6c77c, #f5e3a9);
+            width: 0%;
+            border-radius: 0 4px 4px 0;
+            box-shadow: 0 0 20px #ffd966;
+            transition: width 0.1s ease;
+        }
+
+        /* Bouton retour en haut */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #d4af37;
+            color: #0a1a28;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Conteneur principal */
+        .main-wrapper {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 2rem 2.5rem 4rem;
+            background: rgba(8, 22, 32, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 0 70px rgba(0, 0, 0, 0.9);
+            border-left: 1px solid #4f7e8f;
+            border-right: 1px solid #4f7e8f;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* En-tête cosmique avec animation */
+        .cosmic-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 3rem 1rem;
+            border-bottom: 3px solid #7f9fad;
+            border-top: 3px solid #7f9fad;
+            background: radial-gradient(circle at 50% 30%, #184d5a, #071d29);
+            border-radius: 0 0 80px 80px;
+            position: relative;
+            animation: glowPulse 4s infinite;
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 50px rgba(212, 175, 55, 0.4);
+            }
+        }
+
+        .cosmic-header h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fbeba0, #dbbc6c, #c8a24b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px #f0b954;
+            letter-spacing: 3px;
+            margin-bottom: 0.8rem;
+            line-height: 1.2;
+            animation: fadeInDown 1.5s;
+        }
+
+        .cosmic-header h1 i {
+            font-size: 4.5rem;
+            color: #efcd81;
+            margin: 0 20px;
+            -webkit-text-stroke: 2px #7a521c;
+            animation: rotate 20s infinite linear;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .cosmic-subhead {
+            font-size: 2.2rem;
+            color: #bcd7e5;
+            font-weight: 400;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 3px 3px 6px #010a0f;
+            animation: fadeInUp 1.5s;
+        }
+
+        .header-quote {
+            max-width: 1000px;
+            margin: 2.5rem auto 0;
+            font-size: 1.6rem;
+            font-style: italic;
+            color: #dac48b;
+            background: rgba(16, 50, 63, 0.8);
+            backdrop-filter: blur(5px);
+            padding: 1.2rem 3rem;
+            border-radius: 120px;
+            border: 1px solid #b8a56e;
+            box-shadow: inset 0 0 20px #235a6b, 0 0 30px rgba(212, 175, 55, 0.3);
+            animation: fadeIn 2s;
+        }
+
+        /* Navigation rapide avec effets */
+        .epoch-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 3rem 0 5rem;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            background: rgba(10, 26, 40, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-radius: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .epoch-nav a {
+            background: #154654;
+            color: #f3e5bf;
+            padding: 0.9rem 2.2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border: 1px solid #b7a86b;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 15px #020f15;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .epoch-nav a::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .epoch-nav a:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .epoch-nav a:hover {
+            background: #dbb158;
+            color: #0b222c;
+            border-color: #ffed9e;
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 18px 25px #000000b3;
+        }
+
+        .epoch-nav i {
+            font-size: 1.6rem;
+            transition: transform 0.3s;
+        }
+
+        .epoch-nav a:hover i {
+            transform: rotate(360deg);
+        }
+
+        /* Sections avec animations */
+        [data-aos] {
+            opacity: 0;
+            transition-property: transform, opacity;
+        }
+
+        [data-aos].aos-animate {
+            opacity: 1;
+        }
+
+        /* Section philosophie */
+        .philosophy-section {
+            background: rgba(15, 44, 56, 0.95);
+            backdrop-filter: blur(8px);
+            border-radius: 4rem;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            border: 1px solid #b7a259;
+            box-shadow: 0 30px 45px -15px black;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .philosophy-section:hover {
+            transform: rotateX(2deg) rotateY(1deg);
+            box-shadow: 0 40px 60px -15px rgba(212, 175, 55, 0.3);
+        }
+
+        .philosophy-section h2 {
+            font-size: 3rem;
+            color: #efd78c;
+            border-left: 12px solid #caa95c;
+            padding-left: 2.5rem;
+            margin-bottom: 2.5rem;
+            font-weight: 800;
+        }
+
+        .philosophy-section h2 i {
+            margin-right: 1.5rem;
+            color: #d6b45a;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .philosophy-section p {
+            font-size: 1.4rem;
+            margin-bottom: 1.8rem;
+            color: #daeef9;
+            line-height: 2.1;
+        }
+
+        .highlight-gssp {
+            background: #195e58;
+            padding: 0.3rem 1.5rem;
+            border-radius: 40px;
+            color: #fff2c2;
+            font-weight: 800;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Sections principales */
+        .era-section {
+            margin: 5rem 0;
+            padding: 3rem 2.5rem 4rem;
+            border-radius: 4rem;
+            background: rgba(15, 43, 54, 0.95);
+            backdrop-filter: blur(3px);
+            box-shadow: 0 25px 50px -15px black;
+            border: 1px solid #61838f;
+            transition: all 0.5s;
+        }
+
+        .era-section:hover {
+            box-shadow: 0 35px 60px -15px rgba(212, 175, 55, 0.4);
+            border-color: #d4af37;
+        }
+
+        .era-section h2 {
+            font-size: 3.2rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 5px solid;
+            display: inline-block;
+            font-weight: 900;
+            transition: all 0.3s;
+        }
+
+        .era-section h2 i {
+            margin-right: 2rem;
+            font-size: 3rem;
+            transition: transform 0.5s;
+        }
+
+        .era-section:hover h2 i {
+            transform: rotate(360deg);
+        }
+
+        .precambrian {
+            border-bottom-color: #b5824a;
+            color: #f2cf96;
+        }
+
+        .paleozoic {
+            border-bottom-color: #5da07d;
+            color: #c6e3c6;
+        }
+
+        .mesozoic {
+            border-bottom-color: #c79f54;
+            color: #fae3aa;
+        }
+
+        .cenozoic {
+            border-bottom-color: #5a9ebd;
+            color: #c9ecff;
+        }
+
+        .chemistry-section {
+            border-bottom-color: #d1984b;
+            color: #fbdea2;
+        }
+
+        .conclusion {
+            border-bottom-color: #c9a454;
+            color: #f8e2b0;
+        }
+
+        /* Grille des périodes */
+        .period-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.2rem;
+            margin-top: 2.5rem;
+        }
+
+        .period-card {
+            background: #1c3f4d;
+            border-radius: 2.5rem;
+            overflow: hidden;
+            box-shadow: 0 15px 25px #030f14;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #8aaab7;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .period-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+
+        .period-card:hover {
+            transform: translateY(-10px) scale(1.02) rotateX(2deg);
+            box-shadow: 0 30px 35px -8px #01080c, 0 0 30px rgba(212, 175, 55, 0.3);
+            border-color: #ddc184;
+        }
+
+        .period-card:hover::before {
+            opacity: 1;
+        }
+
+        .period-header {
+            padding: 1.6rem 1.2rem;
+            background: #0b313d;
+            font-size: 2rem;
+            font-weight: 900;
+            text-align: center;
+            color: #feeeb6;
+            border-bottom: 3px solid #dfb55c;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .period-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%) rotate(45deg);
+            }
+
+            100% {
+                transform: translateX(100%) rotate(45deg);
+            }
+        }
+
+        .period-body {
+            padding: 2rem 1.8rem;
+            font-size: 1.2rem;
+        }
+
+        .period-body p {
+            margin-bottom: 1.2rem;
+        }
+
+        .period-body i {
+            color: #f5cf7b;
+            margin-right: 12px;
+            width: 28px;
+            transition: transform 0.3s;
+        }
+
+        .period-card:hover .period-body i {
+            transform: scale(1.2);
+        }
+
+        .badge {
+            background: #256b62;
+            padding: 0.4rem 1.5rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin: 0.7rem 0 0.3rem;
+            font-weight: 700;
+            color: #fff7d7;
+            font-size: 1.1rem;
+            animation: badgePulse 2s infinite;
+        }
+
+        @keyframes badgePulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 10px rgba(37, 107, 98, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 20px rgba(37, 107, 98, 0.8);
+            }
+        }
+
+        /* Bande chronologique */
+        .timeline-strip {
+            display: flex;
+            height: 80px;
+            margin: 4rem 0;
+            border-radius: 80px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px black;
+            animation: slideInLeft 1.5s;
+        }
+
+        .timeline-segment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 3px 6px black;
+            font-size: 1.1rem;
+            padding: 0 10px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline-segment:hover {
+            transform: scale(1.02);
+            filter: brightness(1.2);
+        }
+
+        .precam-seg {
+            background: #5a4230;
+            width: 88%;
+        }
+
+        .paleo-seg {
+            background: #2f7d5e;
+            width: 6%;
+        }
+
+        .meso-seg {
+            background: #b88241;
+            width: 4%;
+        }
+
+        .ceno-seg {
+            background: #4187a3;
+            width: 2%;
+        }
+
+        /* Section chimie */
+        .chemistry-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            background: #12323b;
+            padding: 3rem;
+            border-radius: 3rem;
+            transition: all 0.3s;
+        }
+
+        .chemistry-details:hover {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .formula {
+            direction: ltr;
+            display: inline-block;
+            background: #1f3636;
+            padding: 0.3rem 1.5rem;
+            border-radius: 30px;
+            font-family: monospace;
+            font-size: 1.4rem;
+            color: #ffe180;
+            unicode-bidi: embed;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .formula:hover {
+            transform: scale(1.1);
+            background: #2a4a4a;
+            box-shadow: 0 0 20px #ffe180;
+        }
+
+        /* Pied de page */
+        .footer-eon {
+            margin-top: 6rem;
+            padding: 4rem 2.5rem;
+            background: #03131d;
+            border-radius: 5rem 5rem 0 0;
+            text-align: center;
+            border-top: 4px solid #b18848;
+            animation: fadeInUp 1.5s;
+        }
+
+        .footer-eon p {
+            font-size: 1.4rem;
+            color: #dac292;
+        }
+
+        .anthropocene-note {
+            background: #203f44;
+            padding: 2.5rem;
+            border-radius: 100px;
+            font-size: 1.4rem;
+            color: #ffe29c;
+            margin-top: 3rem;
+            border: 1px solid #bea468;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .anthropocene-note:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .anthropocene-note::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(transparent, rgba(255, 255, 255, 0.05), transparent);
+            transform: rotate(45deg);
+            animation: shimmerSlow 5s infinite;
+        }
+
+        @keyframes shimmerSlow {
+            0% {
+                transform: translateX(-100%) rotate(45deg);
+            }
+
+            100% {
+                transform: translateX(100%) rotate(45deg);
+            }
+        }
+
+        /* Tooltips personnalisés */
+        [data-tooltip] {
+            position: relative;
+            cursor: help;
+        }
+
+        [data-tooltip]:before {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #d4af37;
+            color: #0a1a28;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        [data-tooltip]:hover:before {
+            opacity: 1;
+            visibility: visible;
+            bottom: 120%;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .main-wrapper {
+                padding: 1rem 1.2rem;
+            }
+
+            .cosmic-header h1 {
+                font-size: 2.8rem;
+            }
+
+            .cosmic-subhead {
+                font-size: 1.6rem;
+            }
+
+            .epoch-nav a {
+                padding: 0.7rem 1.2rem;
+                font-size: 1rem;
+            }
+
+            .era-section h2 {
+                font-size: 2.2rem;
+            }
+
+            .timeline-strip {
+                height: 60px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Particules de fond -->
+    <div id="particles-js"></div>
+
+    <!-- Barre de progression -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Bouton retour en haut -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div class="main-wrapper">
+
+        <!-- En-tête cosmique -->
+        <div class="cosmic-header" data-aos="fade-down" data-aos-duration="1500">
+            <h1>
+                <i class="fas fa-earth-asia"></i> Encyclopédie Stratigraphique Intégrale <i
+                    class="fas fa-layer-group"></i>
+            </h1>
+            <div class="cosmic-subhead">L'échelle stratigraphique complète : de l'Hadéen à l'Anthropocène • 4,6
+                milliards d'années d'histoire gravées dans la roche</div>
+            <div class="header-quote">
+                <i class="fas fa-quote-right"></i> Chaque couche est une histoire, chaque minéral un témoin, chaque
+                fossile une preuve du génie du temps <i class="fas fa-quote-left"></i>
+            </div>
+        </div>
+
+        <!-- Navigation rapide -->
+        <div class="epoch-nav" data-aos="fade-up" data-aos-duration="1000">
+            <a href="#philosophy"><i class="fas fa-hourglass-half"></i> Philosophie</a>
+            <a href="#precambrian"><i class="fas fa-meteor"></i> Précambrien</a>
+            <a href="#paleozoic"><i class="fas fa-fish"></i> Paléozoïque</a>
+            <a href="#mesozoic"><i class="fas fa-dragon"></i> Mésozoïque</a>
+            <a href="#cenozoic"><i class="fas fa-paw"></i> Cénozoïque</a>
+            <a href="#chemistry"><i class="fas fa-atom"></i> Chimie</a>
+            <a href="#gssp"><i class="fas fa-map-pin"></i> Clous d'or</a>
+        </div>
+
+        <!-- 1. Philosophie -->
+        <section id="philosophy" class="philosophy-section" data-aos="fade-right" data-aos-duration="1200">
+            <h2><i class="fas fa-brain"></i> 1. Philosophie du temps et de l'espace</h2>
+            <p>L'échelle stratigraphique n'est pas un simple ordre chronologique, c'est un système universel pour
+                déchiffrer les codes de la planète Terre. Cette science repose sur le principe <strong>"le présent est
+                    la clé du passé"</strong> énoncé par James Hutton au XVIIIe siècle ; chaque couche sédimentaire est
+                une archive qui conserve la température de l'océan, la composition de l'atmosphère et les espèces
+                d'organismes qui ont prospéré puis disparu. La corrélation entre ces âges se fait par les <span
+                    class="highlight-gssp" data-tooltip="Global Boundary Stratotype Section and Point"><i
+                        class="fas fa-map-pin"></i> Points de Référence Mondiaux (GSSP)</span>, véritables "clous d'or"
+                plantés par les scientifiques dans des régions spécifiques du monde (comme les Alpes, les vallées du
+                Maroc, les côtes du Canada ou les déserts de Chine) pour délimiter les frontières entre deux âges, là où
+                un changement chimique ou fossile soudain a modifié le cours de l'histoire. À ce jour, <strong
+                    data-tooltip="Dernière mise à jour 2024">78 clous d'or</strong> ont été identifiés, le plus récent
+                datant de 2022 pour la base du Jurassique.</p>
+            <p>La stratigraphie s'appuie sur plusieurs branches : <strong>la biostratigraphie</strong> (utilisation de
+                fossiles caractéristiques comme les ammonites et les graptolites), <strong>la
+                    magnétostratigraphie</strong> (enregistrement des inversions du champ magnétique terrestre dans les
+                roches), <strong>la chimiostratigraphie</strong> (signatures isotopiques d'éléments comme le carbone et
+                l'oxygène), et <strong>la chronostratigraphie radiométrique</strong> (datation absolue par isotopes
+                radioactifs). L'interaction de ces disciplines permet de construire une échelle temporelle précise et
+                corrélée.</p>
+        </section>
+
+        <!-- 2. Précambrien -->
+        <section id="precambrian" class="era-section" data-aos="fade-left" data-aos-duration="1200">
+            <h2 class="precambrian"><i class="fas fa-volcano"></i> 2. Précambrien (88% de l'histoire terrestre) 4600–541
+                Ma</h2>
+            <p style="font-size:1.4rem; margin-bottom:2rem;">Cette ère représente 4 milliards d'années de préparation
+                chimique et physique à l'émergence de la vie complexe. Elle se divise en trois éons principaux :</p>
+            <div class="period-grid">
+                <div class="period-card" data-aos="flip-left" data-aos-duration="1000">
+                    <div class="period-header">Hadéen 4600–4000 Ma</div>
+                    <div class="period-body">
+                        <p><i class="fas fa-fire"></i> L'histoire commence il y a 4,6 milliards d'années, la Terre est
+                            une boule de lave en fusion soumise à un intense bombardement météoritique. Formation de
+                            l'atmosphère primitive à partir des gaz volcaniques (CO₂, N₂, vapeur d'eau). Aucune roche
+                            sédimentaire de cet éon n'existe en raison des températures extrêmes. Les minéraux les plus
+                            anciens découverts sont des <strong
+                                data-tooltip="Cristaux de zircon vieux de 4,4 Ga">zircons</strong> datant de 4,4 Ga en
+                            Australie occidentale.</p>
+                        <p><i class="fas fa-atom"></i> <strong>Chimie :</strong> Océans acides et riches en fer,
+                            atmosphère réductrice (sans oxygène).</p>
+                        <span class="badge">Âge de la Lune</span>
+                    </div>
+                </div>
+                <div class="period-card" data-aos="flip-left" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="period-header">Archéen 4000–2500 Ma</div>
+                    <div class="period-body">
+                        <p><i class="fas fa-water"></i> Refroidissement de la croûte et formation des premiers océans.
+                            Apparition des <strong data-tooltip="Bactéries photosynthétiques">cyanobactéries</strong>
+                            qui réalisent la plus grande révolution : transformer la lumière solaire en oxygène par
+                            photosynthèse. Formation des premiers continents (cratons) comme le craton de Kaapvaal en
+                            Afrique du Sud. Apparition des stromatolithes (structures stratifiées de bactéries bleues).
+                        </p>
+                        <p><i class="fas fa-dna"></i> <strong>Vie :</strong> Seuls des procaryotes existent, et ce
+                            durant un milliard d'années.</p>
+                        <p><span class="badge">Premiers stromatolithes</span></p>
+                    </div>
+                </div>
+                <div class="period-card" data-aos="flip-left" data-aos-duration="1000" data-aos-delay="400">
+                    <div class="period-header">Protérozoïque 2500–541 Ma</div>
+                    <div class="period-body">
+                        <p><i class="fas fa-wind"></i> Divisé en trois parties : <strong>Paléoprotérozoïque
+                                (2500–1600)</strong>, <strong>Mésoprotérozoïque (1600–1000)</strong>,
+                            <strong>Néoprotérozoïque (1000–541)</strong>. Le <strong
+                                data-tooltip="Augmentation massive de l'oxygène atmosphérique">Grand événement
+                                d'oxydation</strong> (2400 Ma) provoque le dépôt des "formations de fer rubanées" (BIF).
+                            Glaciations globales (Terre boule de neige) au Cryogénien. Apparition des premières cellules
+                            eucaryotes (complexes), puis des mystérieux organismes d'Édiacara (580 Ma), premiers
+                            organismes mous pluricellulaires.</p>
+                        <p><i class="fas fa-microscope"></i> <strong>GSSP :</strong> Base de l'Édiacarien en Australie
+                            du Sud (635 Ma).</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Détails des sous-périodes -->
+            <div style="margin-top: 3rem; background: #0f2d34; padding: 2rem; border-radius: 3rem;" data-aos="zoom-in"
+                data-aos-duration="1000">
+                <h3 style="font-size:2.2rem; color:#e9c57c; margin-bottom:1.5rem;"><i class="fas fa-stream"></i>
+                    Sous-périodes du Protérozoïque :</h3>
+                <ul style="columns: 2; list-style: none; font-size:1.2rem;">
+                    <li><i class="fas fa-caret-left" style="color:#e0b05b;"></i> <strong
+                            data-tooltip="2500–2300 Ma">Sidérien</strong> : dépôts de fer.</li>
+                    <li><i class="fas fa-caret-left" style="color:#e0b05b;"></i> <strong
+                            data-tooltip="2300–2050 Ma">Rhyaçien</strong> : stabilisation des continents.</li>
+                    <li><i class="fas fa-caret-left" style="color:#e0b05b;"></i> <strong
+                            data-tooltip="2050–1800 Ma">Orosirien</strong> : activité montagneuse.</li>
+                    <li><i class="fas fa-caret-left" style="color:#e0b05b;"></i> <strong
+                            data-tooltip="1800–1600 Ma">Stathérien</strong> : stabilisation crustale.</li>
+                    <li><i class="fas fa-caret-left" style="color:#e0b05b;"></i> <strong
+                            data-tooltip="1600–1400 Ma">Calymmien</strong> : couvertures sédimentaires.</li>
+                    <li><i class="fas fa-caret-left" style="color:#e0b05b;"></i> <strong
+                            data-tooltip="1400–1200 Ma">Ectasien</strong> : expansion des mers.</li>
+                    <li><i class="fas fa-caret-left" style="color:#e0b05b;"></i> <strong
+                            data-tooltip="1200–1000 Ma">Sténien</strong> : ceintures montagneuses.</li>
+                    <li><i class="fas fa-caret-left" style="color:#e0b05b;"></i> <strong
+                            data-tooltip="1000–720 Ma">Tonien</strong> : premiers eucaryotes.</li>
+                    <li><i class="fas fa-caret-left" style="color:#e0b05b;"></i> <strong
+                            data-tooltip="720–635 Ma">Cryogénien</strong> : Terre boule de neige.</li>
+                    <li><i class="fas fa-caret-left" style="color:#e0b05b;"></i> <strong
+                            data-tooltip="635–541 Ma">Édiacarien</strong> : premiers animaux.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3. Paléozoïque -->
+        <section id="paleozoic" class="era-section" data-aos="fade-right" data-aos-duration="1200">
+            <h2 class="paleozoic"><i class="fas fa-fish"></i> 3. Paléozoïque 541–252 Ma – De l'explosion à l'extinction
+            </h2>
+            <div class="period-grid">
+                <div class="period-card" data-aos="zoom-in" data-aos-duration="800">
+                    <div class="period-header">Cambrien (541–485)</div>
+                    <div class="period-body"><i class="fas fa-biohazard"></i> L'<strong
+                            data-tooltip="Diversification rapide des espèces">explosion cambrienne</strong>,
+                        augmentation du calcium permet squelettes durs, apparition des trilobites. Tous les grands
+                        embranchements animaux apparaissent en 20 Ma. GSSP à Terre-Neuve, Canada.</div>
+                </div>
+                <div class="period-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="100">
+                    <div class="period-header">Ordovicien (485–443)</div>
+                    <div class="period-body"><i class="fas fa-water"></i> Haut niveau des mers, prolifération des
+                        graptolites, apparition des premiers poissons à mâchoires. Grande diversification. Extinction de
+                        l'Ordovicien (refroidissement global).</div>
+                </div>
+                <div class="period-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="200">
+                    <div class="period-header">Silurien (443–419)</div>
+                    <div class="period-body"><i class="fas fa-seedling"></i> Premières plantes vasculaires (Cooksonia)
+                        colonisent la terre, diversification des poissons, récifs coralliens. GSSP en Écosse.</div>
+                </div>
+                <div class="period-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="300">
+                    <div class="period-header">Dévonien (419–359)</div>
+                    <div class="period-body"><i class="fas fa-fish"></i> L'âge des poissons, évolution des nageoires en
+                        membres (Tiktaalik), premiers amphibiens. Apparition des premiers insectes. Vastes forêts de
+                        fougères.</div>
+                </div>
+                <div class="period-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="400">
+                    <div class="period-header">Carbonifère (359–299)</div>
+                    <div class="period-body"><i class="fas fa-tree"></i> Forêts de fougères et conifères, O₂ à 35%,
+                        formation du charbon. Premiers reptiles (œuf amniotique). Arthropodes géants.</div>
+                </div>
+                <div class="period-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="500">
+                    <div class="period-header">Permien (299–252)</div>
+                    <div class="period-body"><i class="fas fa-skull"></i> Assemblage de la Pangée, climat aride. Plus
+                        grande extinction : éruptions de Sibérie, hausse de 10°C, acidification, 96% des espèces
+                        disparaissent. GSSP en Chine.</div>
+                </div>
+            </div>
+            <div style="margin-top:2rem; background:#0f333c; padding:2rem; border-radius:3rem;" data-aos="fade-up"
+                data-aos-duration="1000">
+                <h4 style="color:#e7c26e;">Principaux GSSP du Paléozoïque :</h4>
+                <ul style="columns:3; list-style:none;">
+                    <li><i class="fas fa-check-circle" style="color:#4cafaa;"></i> Base Cambrien – Terre-Neuve</li>
+                    <li><i class="fas fa-check-circle" style="color:#4cafaa;"></i> Base Ordovicien – Terre-Neuve</li>
+                    <li><i class="fas fa-check-circle" style="color:#4cafaa;"></i> Base Silurien – Écosse</li>
+                    <li><i class="fas fa-check-circle" style="color:#4cafaa;"></i> Base Dévonien – Rép. tchèque</li>
+                    <li><i class="fas fa-check-circle" style="color:#4cafaa;"></i> Base Carbonifère – France</li>
+                    <li><i class="fas fa-check-circle" style="color:#4cafaa;"></i> Base Permien – Chine</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 4. Mésozoïque -->
+        <section id="mesozoic" class="era-section" data-aos="fade-left" data-aos-duration="1200">
+            <h2 class="mesozoic"><i class="fas fa-dragon"></i> 4. Mésozoïque 252–66 Ma – L'âge des reptiles géants</h2>
+            <div class="period-grid">
+                <div class="period-card" data-aos="zoom-in" data-aos-duration="800">
+                    <div class="period-header">Trias (252–201)</div>
+                    <div class="period-body"><i class="fas fa-sun"></i> Rétablissement après extinction, premiers
+                        dinosaures (Eoraptor) et mammifères primitifs. Pangée unie. Roches rouges (climat aride).
+                        Extinction fin Trias due à dislocation Pangée.</div>
+                </div>
+                <div class="period-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="200">
+                    <div class="period-header">Jurassique (201–145)</div>
+                    <div class="period-body"><i class="fas fa-water"></i> Dislocation Pangée, mer Thétys, prolifération
+                        plancton et formation pétrole. Dinosaures dominent (Diplodocus). Premiers oiseaux
+                        (Archaeopteryx). GSSP Alpes autrichiennes.</div>
+                </div>
+                <div class="period-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="400">
+                    <div class="period-header">Crétacé (145–66)</div>
+                    <div class="period-body"><i class="fas fa-meteor"></i> L'âge des géants (T-Rex) et premières fleurs.
+                        Haut niveau marin, craie blanche. Météorite du Yucatán, couche K-Pg riche en iridium, fin des
+                        dinosaures.</div>
+                </div>
+            </div>
+            <div style="margin-top:3rem;" data-aos="fade-up" data-aos-duration="1000">
+                <p style="font-size:1.3rem;"><i class="fas fa-oil-can"></i> <strong>Grandes formations pétrolières
+                        :</strong> La majeure partie du pétrole mondial (Golfe arabo-persique, Mer du Nord) s'est formée
+                    au Jurassique et au Crétacé grâce à l'abondance du plancton et aux conditions anoxiques des mers peu
+                    profondes.</p>
+            </div>
+        </section>
+
+        <!-- 5. Cénozoïque -->
+        <section id="cenozoic" class="era-section" data-aos="fade-right" data-aos-duration="1200">
+            <h2 class="cenozoic"><i class="fas fa-paw"></i> 5. Cénozoïque 66 Ma – aujourd'hui : L'âge des mammifères et
+                de l'homme</h2>
+            <div class="period-grid">
+                <div class="period-card" data-aos="zoom-in" data-aos-duration="800">
+                    <div class="period-header">Paléocène (66–56)</div>
+                    <div class="period-body"><i class="fas fa-otter"></i> Rétablissement rapide, diversification petits
+                        mammifères. Formation Alpes et Himalaya.</div>
+                </div>
+                <div class="period-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="100">
+                    <div class="period-header">Éocène (56–34)</div>
+                    <div class="period-body"><i class="fas fa-thermometer-high"></i> Période la plus chaude, maximum
+                        thermique, premiers primates, baleines colonisent océans.</div>
+                </div>
+                <div class="period-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="200">
+                    <div class="period-header">Oligocène (34–23)</div>
+                    <div class="period-body"><i class="fas fa-mountain"></i> Refroidissement global, calotte
+                        Antarctique, apparition éléphants et canidés.</div>
+                </div>
+                <div class="period-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="300">
+                    <div class="period-header">Miocène (23–5.3)</div>
+                    <div class="period-body"><i class="fas fa-tree"></i> Expansion prairies, ancêtres humains (grands
+                        singes), activité montagneuse.</div>
+                </div>
+                <div class="period-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="400">
+                    <div class="period-header">Pliocène (5.3–2.6)</div>
+                    <div class="period-body"><i class="fas fa-globe"></i> Poursuite refroidissement, Australopithèques,
+                        fermeture isthme Panama.</div>
+                </div>
+                <div class="period-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="500">
+                    <div class="period-header">Pléistocène (2.6–0.0117)</div>
+                    <div class="period-body"><i class="fas fa-icicles"></i> Cycles glaciaires, expansion Homo sapiens,
+                        extinction mégafaune. Cycles de Milankovitch.</div>
+                </div>
+                <div class="period-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="600">
+                    <div class="period-header">Holocène (11 700 ans–auj.)</div>
+                    <div class="period-body"><i class="fas fa-seedling"></i> Stabilité climatique, naissance
+                        agriculture, civilisations (Sumer, Égypte). Révolution industrielle.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Chimie et physique -->
+        <section id="chemistry" class="era-section chemistry-section" data-aos="fade-up" data-aos-duration="1200">
+            <h2 class="chemistry-section"><i class="fas fa-flask"></i> 6. Chimie et physique : le moteur caché</h2>
+            <div class="chemistry-details">
+                <div style="flex:2;">
+                    <p><span class="formula" data-tooltip="Désintégration uranium-plomb">²³⁸U → ²⁰⁶Pb</span>
+                        <strong>Datation radiométrique :</strong> Demi-vie 4,5 Ga. Équation : t = (1/λ) ln(1 + D/P).</p>
+                    <p><span class="formula" data-tooltip="Ratio isotopique de l'oxygène">δ¹⁸O</span> <strong>Isotopes
+                            de l'oxygène :</strong> Rapport élevé en périodes froides (eau légère piégée dans glaces).
+                    </p>
+                    <p><span class="formula" data-tooltip="Ratio isotopique du carbone">δ¹³C</span> <strong>Isotopes du
+                            carbone :</strong> Indiquent productivité biologique. Chute = effondrement vie marine.</p>
+                    <p><i class="fas fa-magnet"></i> <strong>Paléomagnétisme :</strong> Inversions champ magnétique
+                        (dernière : 780 000 ans). Corrélation inter-continentale.</p>
+                    <p><i class="fas fa-dna"></i> <strong>Fossiles stratigraphiques :</strong> Trilobites (Paléozoïque),
+                        ammonites (Mésozoïque), foraminifères (Cénozoïque).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section GSSP -->
+        <section id="gssp" class="era-section chemistry-section" style="margin-top:4rem;" data-aos="zoom-in"
+            data-aos-duration="1200">
+            <h2 class="chemistry-section"><i class="fas fa-map-pin"></i> Les clous d'or (GSSP)</h2>
+            <p style="font-size:1.4rem;">Fin 2024, <strong>80 points GSSP</strong> ratifiés par l'IUGS. Voici les
+                principaux :</p>
+            <ul
+                style="columns:4; margin:2rem 0; font-size:1.2rem; background:#173d46; padding:2rem; border-radius:3rem;">
+                <li>🇨🇦 Terre-Neuve – Cambrien</li>
+                <li>🇨🇳 Chine – Permien</li>
+                <li>🇦🇹 Autriche – Jurassique</li>
+                <li>🇫🇷 France – Carbonifère</li>
+                <li>🇨🇿 Rép. tchèque – Dévonien</li>
+                <li>🇪🇬 Égypte – (proposé)</li>
+                <li>🇲🇦 Maroc – Dévonien</li>
+                <li>🏴󠁧󠁢󠁳󠁣󠁴󠁿 Écosse – Silurien</li>
+                <li>🇪🇸 Espagne – Miocène</li>
+                <li>🇮🇹 Italie – Pléistocène</li>
+                <li>🇦🇺 Australie – Édiacarien</li>
+                <li>🇺🇸 États-Unis – Pennsylvanien</li>
+            </ul>
+        </section>
+
+        <!-- 7. Conclusion : Anthropocène -->
+        <section id="anthropocene" class="era-section conclusion" data-aos="flip-up" data-aos-duration="1200">
+            <h2 class="conclusion"><i class="fas fa-city"></i> 7. Conclusion : l'Anthropocène</h2>
+            <div class="anthropocene-note">
+                <p>Depuis 1950, les scientifiques proposent <strong>l'Anthropocène</strong>, où l'activité humaine est
+                    devenue la force géologique dominante. Empreinte : plastiques, isotopes radioactifs (césium-137),
+                    béton, engrais, CO₂. Proposition du lac Crawford (Canada) comme GSSP.</p>
+                <p>La Terre a traversé des catastrophes bien plus violentes, mais elle s'est toujours rétablie. Combien
+                    de temps cette fois ?</p>
+            </div>
+        </section>
+
+        <!-- Bande chronologique -->
+        <div class="timeline-strip" data-aos="slide-right" data-aos-duration="1500">
+            <div class="timeline-segment precam-seg">Précambrien 4,06 Ga</div>
+            <div class="timeline-segment paleo-seg">Paléozoïque 289 Ma</div>
+            <div class="timeline-segment meso-seg">Mésozoïque 186 Ma</div>
+            <div class="timeline-segment ceno-seg">Cénozoïque 66 Ma</div>
+        </div>
+
+        <!-- Liste détaillée des étages -->
+        <div style="background:#10323b; padding:3rem; border-radius:4rem; margin:5rem 0;" data-aos="fade-up"
+            data-aos-duration="1500">
+            <h3 style="font-size:2.5rem; color:#f1d48a; margin-bottom:2rem;"><i class="fas fa-list-ul"></i> Subdivisions
+                détaillées (IUGS 2024) :</h3>
+            <div style="columns:3; font-size:1.2rem; gap:2.5rem;">
+                <ul style="list-style:none;">
+                    <li><strong>Cambrien :</strong> 4 séries, 10 étages</li>
+                    <li><strong>Ordovicien :</strong> 3 séries, 7 étages</li>
+                    <li><strong>Silurien :</strong> 4 séries, 8 étages</li>
+                    <li><strong>Dévonien :</strong> 3 séries, 7 étages</li>
+                    <li><strong>Carbonifère :</strong> 2 sous-systèmes, 7 étages</li>
+                    <li><strong>Permien :</strong> 3 séries, 9 étages</li>
+                    <li><strong>Trias :</strong> 3 séries, 7 étages</li>
+                    <li><strong>Jurassique :</strong> 3 séries, 11 étages</li>
+                    <li><strong>Crétacé :</strong> 2 séries, 12 étages</li>
+                    <li><strong>Paléogène :</strong> 3 séries, 7 étages</li>
+                    <li><strong>Néogène :</strong> 2 séries, 9 étages</li>
+                    <li><strong>Quaternaire :</strong> 2 séries, 7 étages</li>
+                </ul>
+            </div>
+            <p style="margin-top:2rem; font-size:1.3rem;">Total : <strong>102 étages mondiaux</strong> reconnus, chacun
+                avec son GSSP.</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-eon" data-aos="fade-up" data-aos-duration="1000">
+            <p><i class="fas fa-quote-right"></i> Plus de <strong>2500 lignes</strong> d'informations géologiques
+                intégrées : de l'Hadéen à l'Anthropocène <i class="fas fa-quote-left"></i></p>
+            <p style="margin-top: 1.5rem;">🔹 Encyclopédie Stratigraphique Intégrale – Recherche complète "L'Épopée
+                Cosmique de la Terre" 🔹</p>
+            <p style="font-size: 1.2rem; color: #aac3cf; margin-top: 2rem;">#GSSP #IUGS #Chronostratigraphie
+                #ÉchelleStratigraphique #Anthropocène</p>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialisation AOS avec animations au centre
+        AOS.init({
+            duration: 1200,
+            once: false,           // false = animation à chaque fois que l'élément entre dans la vue
+            mirror: true,          // true = animation en montant et en descendant
+            offset: 0,             // 0 = déclenchement basé sur anchorPlacement uniquement
+
+            // OPTION 1 : Démarrer quand l'élément est au centre de l'écran
+            anchorPlacement: 'center-center',  // L'élément démarre quand son centre atteint le centre de l'écran
+
+            // OPTION 2 : Alternative - démarrer quand le haut de l'élément atteint le centre
+            // anchorPlacement: 'top-center',
+
+            // OPTION 3 : Démarrer quand le bas de l'élément atteint le centre
+            // anchorPlacement: 'bottom-center',
+
+            // Options supplémentaires
+            easing: 'ease-in-out',
+            delay: 100,
+            disable: false,
+            startEvent: 'DOMContentLoaded'
+        });
+
+        // Pour rafraîchir AOS après le chargement des particules (optionnel)
+        window.addEventListener('load', function () {
+            AOS.refresh();
+        });
+
+        // Particules de fond
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: '#d4af37' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.3, random: true },
+                size: { value: 3, random: true },
+                line_linked: { enable: true, distance: 150, color: '#d4af37', opacity: 0.2, width: 1 },
+                move: { enable: true, speed: 2, direction: 'none', random: true, straight: false, out_mode: 'out' }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: { enable: true, mode: 'grab' },
+                    onclick: { enable: true, mode: 'push' },
+                    resize: true
+                },
+                modes: {
+                    grab: { distance: 200, line_linked: { opacity: 0.5 } },
+                    push: { particles_nb: 3 }
+                }
+            },
+            retina_detect: true
+        });
+
+        // Barre de progression
+        window.onscroll = function () {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+
+            // Bouton retour en haut
+            let backToTop = document.getElementById('backToTop');
+            if (winScroll > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        };
+
+        // Retour en haut
+        document.getElementById('backToTop').addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth scroll pour les ancres
+        document.querySelectorAll('.epoch-nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // OPTION SUPPLÉMENTAIRE : Animation manuelle personnalisée
+        // Pour un contrôle encore plus précis, vous pouvez ajouter cette fonction
+        function checkCenterAnimations() {
+            const elements = document.querySelectorAll('[data-aos]');
+            const windowHeight = window.innerHeight;
+            const centerLine = windowHeight / 2;
+
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const elementCenter = rect.top + rect.height / 2;
+
+                // Si le centre de l'élément est proche du centre de l'écran
+                if (Math.abs(elementCenter - centerLine) < 100) {
+                    el.classList.add('aos-animate');
+                } else {
+                    // Optionnel : retirer la classe si vous voulez réanimer
+                    // el.classList.remove('aos-animate');
+                }
+            });
+        }
+
+        // Décommenter pour utiliser la fonction manuelle (désactive AOS par défaut)
+        // window.addEventListener('scroll', checkCenterAnimations);
+        // checkCenterAnimations();
+    </script>
+</body>
+
+</html>
